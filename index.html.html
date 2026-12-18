@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JurisAnki — Direito Tributário (CTN)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom 3D Flip & Scrollbar Styles */
+        .perspective-1000 {
+            perspective: 1200px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .card-transition {
+            transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.7);
+        }
+
+        /* Badge & Highlight Styles inside card back */
+        .ctn-cite {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.1rem 0.45rem;
+            border-radius: 0.375rem;
+            background-color: rgba(37, 99, 235, 0.12);
+            color: #2563eb;
+            border: 1px solid rgba(37, 99, 235, 0.25);
+        }
+        .dark .ctn-cite {
+            background-color: rgba(96, 165, 250, 0.15);
+            color: #93c5fd;
+            border-color: rgba(96, 165, 250, 0.3);
+        }
+        .exam-tip {
+            margin-top: 0.85rem;
+            padding: 0.75rem 0.95rem;
+            border-radius: 0.65rem;
+            background-color: rgba(245, 158, 11, 0.08);
+            border-left: 3.5px solid #f59e0b;
+            font-size: 0.875rem;
+        }
+        .dark .exam-tip {
+            background-color: rgba(245, 158, 11, 0.12);
+            border-left-color: #fbbf24;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200 selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand / Back button -->
+            <div class="flex items-center gap-3">
+                <button id="btn-home" onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white block leading-none">Juris<span class="text-blue-600 dark:text-blue-400">Anki</span></span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide uppercase">Direito Tributário • CTN</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="header-back-btn" onclick="goHome()" class="hidden items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+                    <span>Caixinhas</span>
+                </button>
+
+                <button onclick="openAddModal()" class="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-600/25 transition-all active:scale-95" title="Criar novo Flashcard">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    <span class="hidden sm:inline">Novo Card</span>
+                </button>
+
+                <button onclick="toggleTheme()" id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" title="Alternar Tema Claro/Escuro" aria-label="Alternar Tema">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+                    </svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== VIEW 1: DASHBOARD (DECKS) ==================== -->
+        <section id="view-dashboard" class="space-y-8 animate-fadeIn">
+            
+            <!-- Hero / Summary Banner -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                        Repetição Espaçada • Código Tributário Nacional
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Suas Caixinhas de Estudo
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Domine os institutos fundamentais do CTN com flashcards direcionados para provas e concursos. Escolha uma caixinha temática ou revise todo o conteúdo integrado.
+                    </p>
+                </div>
+
+                <!-- Global Stats & Primary CTA -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
+                    <div class="grid grid-cols-3 gap-2.5 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700/70 text-center">
+                        <div class="px-2">
+                            <span id="stat-total" class="block text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">0</span>
+                            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total</span>
+                        </div>
+                        <div class="px-2 border-x border-slate-200 dark:border-slate-700">
+                            <span id="stat-due" class="block text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400">0</span>
+                            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Pendentes</span>
+                        </div>
+                        <div class="px-2">
+                            <span id="stat-mastered" class="block text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</span>
+                            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Dominados</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <button onclick="startStudy('all')" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 transition-all active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+                            <span>Estudar Todos os Decks</span>
+                        </button>
+                        <button onclick="openResetModal()" class="text-xs font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors py-1 text-center">
+                            Resetar Progresso
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Decks Grid -->
+            <div id="decks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Decks injected via JS -->
+            </div>
+
+            <!-- Keyboard Shortcuts Footer Hint -->
+            <div class="bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+                <div class="flex items-center gap-2 font-medium">
+                    <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+                    <span>Atalhos na tela de estudo:</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px]">Espaço</kbd> Virar Card</span>
+                    <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px]">1</kbd> Errei</span>
+                    <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px]">2</kbd> Difícil</span>
+                    <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px]">3</kbd> Bom</span>
+                    <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-[11px]">4</kbd> Fácil</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: STUDY SESSION ==================== -->
+        <section id="view-study" class="hidden max-w-3xl mx-auto space-y-5">
+            
+            <!-- Deck Title, Filter Pills & Session Progress -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span id="study-deck-badge" class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Deck 1</span>
+                        <h2 id="study-deck-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">Título do Deck</h2>
+                    </div>
+
+                    <!-- Filter Pills -->
+                    <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start sm:self-auto">
+                        <button onclick="setStudyFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+                            Todos
+                        </button>
+                        <button onclick="setStudyFilter('pending')" id="filter-pending" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                            Pendentes
+                        </button>
+                        <button onclick="setStudyFilter('hard')" id="filter-hard" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                            Difíceis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+                        <span id="study-counter-text">Card 1 de 10</span>
+                        <span id="study-status-pill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Novo</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="study-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-500 transition-all duration-300 rounded-full" style="width: 10%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLASHCARD 3D CONTAINER -->
+            <div id="flashcard-wrapper" class="perspective-1000 w-full">
+                <div id="flashcard-inner" onclick="flipCard()" class="relative w-full min-h-[370px] sm:min-h-[410px] transform-style-3d card-transition cursor-pointer select-none">
+                    
+                    <!-- FRONT OF CARD -->
+                    <div class="backface-hidden absolute inset-0 w-full h-full bg-white dark:bg-slate-900 rounded-3xl border-2 border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none p-6 sm:p-10 flex flex-col justify-between">
+                        <!-- Top Tags -->
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="card-front-topic" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
+                                Tema
+                            </span>
+                            <span id="card-custom-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+                                Personalizado
+                            </span>
+                        </div>
+
+                        <!-- Question Content -->
+                        <div class="my-auto py-6 text-center space-y-3">
+                            <span class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 block">Pergunta / Conceito</span>
+                            <h3 id="card-front-question" class="text-xl sm:text-2xl md:text-[26px] font-bold text-slate-900 dark:text-white leading-snug">
+                                Carregando pergunta...
+                            </h3>
+                        </div>
+
+                        <!-- Footer Hint -->
+                        <div class="flex items-center justify-center gap-2 text-xs font-medium text-slate-400 dark:text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                            <span>Toque no cartão ou pressione <strong class="text-slate-600 dark:text-slate-300">Espaço</strong> para ver a resposta</span>
+                        </div>
+                    </div>
+
+                    <!-- BACK OF CARD -->
+                    <div class="backface-hidden rotate-y-180 absolute inset-0 w-full h-full bg-white dark:bg-slate-900 rounded-3xl border-2 border-blue-500/40 dark:border-blue-500/30 shadow-xl shadow-slate-200/50 dark:shadow-none p-6 sm:p-9 flex flex-col justify-between overflow-y-auto">
+                        <!-- Top Header -->
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                            <span id="card-back-topic" class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                                Resposta Fundamentada
+                            </span>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">Verso</span>
+                        </div>
+
+                        <!-- Answer Body -->
+                        <div id="card-back-answer" class="my-auto py-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed space-y-3">
+                            <!-- Rich HTML Answer injected here -->
+                        </div>
+
+                        <!-- Bottom Flip Back Hint -->
+                        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-center text-[11px] text-slate-400 dark:text-slate-500">
+                            Avalie seu nível de retenção nos botões abaixo
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ACTION CONTROLS (Show Answer vs Anki 4-Button Rating) -->
+            <div class="pt-1">
+                <!-- Button before flip -->
+                <div id="controls-front" class="flex justify-center">
+                    <button onclick="flipCard()" class="w-full sm:w-auto min-w-[260px] py-4 px-8 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-base shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span>Mostrar Resposta</span>
+                        <kbd class="hidden sm:inline-block px-2 py-0.5 text-xs font-mono bg-white/15 rounded">Espaço</kbd>
+                    </button>
+                </div>
+
+                <!-- Anki 4 Rating Buttons after flip -->
+                <div id="controls-back" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                    <button onclick="rateCard(1)" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-600 dark:bg-rose-950/60 dark:hover:bg-rose-600 border border-rose-200 dark:border-rose-800/80 text-rose-700 hover:text-white dark:text-rose-300 dark:hover:text-white transition-all active:scale-95 shadow-sm">
+                        <span class="text-xs font-mono opacity-75 mb-0.5">[1] 1m</span>
+                        <span class="font-bold text-sm sm:text-base">Errei</span>
+                    </button>
+
+                    <button onclick="rateCard(2)" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-500 dark:bg-amber-950/60 dark:hover:bg-amber-600 border border-amber-200 dark:border-amber-800/80 text-amber-700 hover:text-white dark:text-amber-300 dark:hover:text-white transition-all active:scale-95 shadow-sm">
+                        <span class="text-xs font-mono opacity-75 mb-0.5">[2] 10m</span>
+                        <span class="font-bold text-sm sm:text-base">Difícil</span>
+                    </button>
+
+                    <button onclick="rateCard(3)" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-blue-50 hover:bg-blue-600 dark:bg-blue-950/60 dark:hover:bg-blue-600 border border-blue-200 dark:border-blue-800/80 text-blue-700 hover:text-white dark:text-blue-300 dark:hover:text-white transition-all active:scale-95 shadow-sm">
+                        <span class="text-xs font-mono opacity-75 mb-0.5">[3] 1d</span>
+                        <span class="font-bold text-sm sm:text-base">Bom</span>
+                    </button>
+
+                    <button onclick="rateCard(4)" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-600 dark:bg-emerald-950/60 dark:hover:bg-emerald-600 border border-emerald-200 dark:border-emerald-800/80 text-emerald-700 hover:text-white dark:text-emerald-300 dark:hover:text-white transition-all active:scale-95 shadow-sm">
+                        <span class="text-xs font-mono opacity-75 mb-0.5">[4] 4d</span>
+                        <span class="font-bold text-sm sm:text-base">Fácil</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- EMPTY / COMPLETED STATE INSIDE STUDY VIEW -->
+            <div id="study-empty-state" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-12 text-center space-y-5 shadow-sm">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="space-y-2 max-w-md mx-auto">
+                    <h3 id="empty-state-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">Sessão Concluída!</h3>
+                    <p id="empty-state-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                        Você revisou todos os flashcards selecionados neste filtro. Excelente constância nos estudos do CTN!
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="setStudyFilter('all')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors">
+                        Rever Todos do Deck
+                    </button>
+                    <button onclick="goHome()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-colors">
+                        Voltar às Caixinhas
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ==================== MODAL: ADD NEW FLASHCARD ==================== -->
+    <div id="modal-add" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fadeIn">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Adicionar Novo Flashcard</h3>
+                <button onclick="closeAddModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="form-add-card" onsubmit="handleAddCard(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Caixinha (Deck)</label>
+                    <select id="input-deck" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="deck1">1. Obrigação, Base de Cálculo, Crédito e Lançamento</option>
+                        <option value="deck2">2. Sujeição Passiva e Solidariedade</option>
+                        <option value="deck3">3. Responsabilidade Tributária (Espécies)</option>
+                        <option value="deck4">4. Suspensão, Extinção e Exclusão</option>
+                        <option value="deck5">5. Garantias, Privilégios e Administração Tributária</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Tag / Subtema (ex: Art. 156 CTN)</label>
+                    <input type="text" id="input-topic" required placeholder="Ex: Prescrição e Decadência (Art. 173/174 CTN)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Frente (Pergunta)</label>
+                    <textarea id="input-question" required rows="2" placeholder="Digite a pergunta ou conceito-chave..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Verso (Resposta Fundamentada)</label>
+                    <textarea id="input-answer" required rows="4" placeholder="Digite a resposta completa, fundamentação no CTN e dicas de prova..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20">Salvar Flashcard</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRM RESET ==================== -->
+    <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Resetar todo o progresso?</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+                Todos os cards voltarão para o status <strong>Novo</strong> e suas estatísticas de revisão serão zeradas. Seus cards personalizados serão mantidos.
+            </p>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+                <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white">Sim, Resetar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-msg">Ação realizada!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        // 1. DECKS METADATA (Exact 5 requested Decks)
+        const DECKS = [
+            {
+                id: 'deck1',
+                number: 'Caixinha 01',
+                title: 'Obrigação tributária principal e acessória; Base de cálculo e alíquota do tributo. Crédito Tributário e Lançamento Tributário.',
+                subtitle: 'Arts. 97, 113, 139 a 150 do CTN • Modalidades e Revisão de Lançamento',
+                color: 'blue',
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z"/>`
+            },
+            {
+                id: 'deck2',
+                number: 'Caixinha 02',
+                title: 'Contribuinte e responsável tributário. Solidariedade Tributária.',
+                subtitle: 'Arts. 121 a 127 do CTN • Contribuinte, Responsável, Convenções e Capacidade',
+                color: 'indigo',
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>`
+            },
+            {
+                id: 'deck3',
+                number: 'Caixinha 03',
+                title: 'Responsabilidade tributária: Espécies de responsabilidade.',
+                subtitle: 'Arts. 128 a 138 do CTN • Sucessores, Terceiros, Infrações, Súmulas e LC 236/2026',
+                color: 'violet',
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>`
+            },
+            {
+                id: 'deck4',
+                number: 'Caixinha 04',
+                title: 'Suspensão e Extinção do crédito tributário. Exclusão do crédito Tributário.',
+                subtitle: 'Arts. 151 a 182 do CTN • LC 236/2026, Súmulas STF/STJ e Teses Repetitivas',
+                color: 'amber',
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>`
+            },
+            {
+                id: 'deck5',
+                number: 'Caixinha 05',
+                title: 'Garantias e privilégios do crédito tributário. Preferências e Meios assecuratórios da cobrança do crédito tributário. (Administração Tributária)',
+                subtitle: 'Arts. 183 a 208 do CTN • Fraude, Preferências, Sigilo, CDA e Certidões',
+                color: 'emerald',
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/>`
+            }
+        ];
+
+        // 2. COMPREHENSIVE INITIAL FLASHCARDS DATABASE (CTN)
+        const INITIAL_CARDS = [
+            // ================= DECK 1 (8 OBJECTIVE CARDS) =================
+            {
+                id: 'd1_c1',
+                deckId: 'deck1',
+                topic: 'Obrigação Principal x Acessória • Art. 113 CTN',
+                question: 'Obrigação principal x obrigação acessória: qual a diferença?',
+                answer: `
+                    <p><strong>Principal:</strong> pagar dinheiro (tributo ou multa) e nasce com o fato gerador (<span class="ctn-cite">Art. 113, § 1º CTN</span>).</p>
+                    <p class="mt-2"><strong>Acessória:</strong> fazer/não fazer algo no interesse da fiscalização (emitir nota, declarar, escriturar — <span class="ctn-cite">Art. 113, § 2º CTN</span>).</p>
+                `
+            },
+            {
+                id: 'd1_c2',
+                deckId: 'deck1',
+                topic: 'Conversão em Principal • Art. 113, § 3º CTN',
+                question: 'Obrigação acessória pode virar obrigação principal?',
+                answer: `
+                    <p><strong>Sim!</strong> Se você descumpre a obrigação acessória, nasce uma obrigação principal de pagar multa pecuniária (<span class="ctn-cite">CTN, art. 113, § 3º</span>).</p>
+                `
+            },
+            {
+                id: 'd1_c3',
+                deckId: 'deck1',
+                topic: 'Base de Cálculo e Alíquota • Art. 97 CTN',
+                question: 'Base de cálculo e alíquota: o que cada uma faz?',
+                answer: `
+                    <p><strong>Base de cálculo:</strong> tamanho/valor econômico da operação (ex.: valor do imóvel ou da venda).</p>
+                    <p class="mt-2"><strong>Alíquota:</strong> percentual ou valor fixo aplicado em cima da base para achar o tributo.</p>
+                `
+            },
+            {
+                id: 'd1_c4',
+                deckId: 'deck1',
+                topic: 'Obrigação x Crédito Tributário • Arts. 139 e 142 CTN',
+                question: 'Crédito tributário x obrigação tributária: qual vem primeiro?',
+                answer: `
+                    <p>A <strong>obrigação</strong> nasce com o fato gerador; o <strong>crédito tributário</strong> nasce depois com o lançamento, tornando a cobrança exigível (<span class="ctn-cite">CTN, art. 139 e art. 142</span>).</p>
+                `
+            },
+            {
+                id: 'd1_c5',
+                deckId: 'deck1',
+                topic: 'Lançamento Tributário • Art. 142 CTN',
+                question: 'O que é lançamento tributário (CTN, art. 142)?',
+                answer: `
+                    <p>É o ato do Fisco que verifica o fato gerador, calcula o valor, identifica quem deve e aplica eventual multa. Em regra, usa a lei vigente na data do fato gerador (<span class="ctn-cite">CTN, art. 142</span>).</p>
+                `
+            },
+            {
+                id: 'd1_c6',
+                deckId: 'deck1',
+                topic: 'Tipos de Lançamento • Arts. 147, 149 e 150 CTN',
+                question: 'Quais são os 3 tipos de lançamento?',
+                answer: `
+                    <p><strong>De ofício</strong> (Fisco faz sozinho), <strong>por declaração</strong> (você informa os dados e o Fisco lança) e <strong>por homologação/autolançamento</strong> (você calcula e paga antes, e o Fisco confirma depois — ex.: ICMS, IR).</p>
+                `
+            },
+            {
+                id: 'd1_c7',
+                deckId: 'deck1',
+                topic: 'Homologação Tácita • Art. 150, § 4º CTN',
+                question: 'O que é lançamento por homologação tácita?',
+                answer: `
+                    <p>Se o Fisco ficar <strong>5 anos</strong> calado sem homologar expressamente, considera-se homologado automaticamente (<span class="ctn-cite">CTN, art. 150, § 4º</span>), salvo dolo, fraude ou simulação.</p>
+                `
+            },
+            {
+                id: 'd1_c8',
+                deckId: 'deck1',
+                topic: 'Alteração do Lançamento • Arts. 145, 146 e 149 CTN',
+                question: 'O Fisco pode mudar o lançamento depois de feito?',
+                answer: `
+                    <p>Em regra não, salvo nos casos do <span class="ctn-cite">art. 149 do CTN</span> (erro de fato, fraude/dolo, nova prova, vício de formalidade etc.). Mudança de critério jurídico só vale para fatos futuros (<span class="ctn-cite">Art. 146 CTN</span>).</p>
+                `
+            },
+
+            // ================= DECK 2 (7 OBJECTIVE CARDS) =================
+            {
+                id: 'd2_c1',
+                deckId: 'deck2',
+                topic: 'Contribuinte x Responsável • Art. 121 CTN',
+                question: 'Contribuinte x responsável tributário: quem é quem?',
+                answer: `
+                    <p><strong>Contribuinte</strong> tem relação direta e pessoal com o fato gerador (ganhou renda, é dono do imóvel). <strong>Responsável</strong> não tem relação direta com o fato, mas a lei obriga a pagar (<span class="ctn-cite">CTN, art. 121</span>).</p>
+                `
+            },
+            {
+                id: 'd2_c2',
+                deckId: 'deck2',
+                topic: 'Solidariedade Tributária • Art. 124 CTN',
+                question: 'O que é solidariedade tributária (CTN, art. 124)?',
+                answer: `
+                    <p>Quando duas ou mais pessoas respondem juntas pela mesma dívida. O Fisco pode cobrar de qualquer um ou de todos (não tem benefício de ordem entre eles — <span class="ctn-cite">CTN, art. 124</span>).</p>
+                `
+            },
+            {
+                id: 'd2_c3',
+                deckId: 'deck2',
+                topic: 'Espécies de Solidariedade • Art. 124 CTN',
+                question: 'Quais são os dois tipos de solidariedade tributária?',
+                answer: `
+                    <p><strong>Solidariedade legal</strong> (quem tem interesse comum na situação do fato gerador ou é expressamente designado por lei) e <strong>solidariedade de fato</strong> (decorre de lei expressa, sem depender de contrato particular — <span class="ctn-cite">CTN, art. 124</span>).</p>
+                `
+            },
+            {
+                id: 'd2_c4',
+                deckId: 'deck2',
+                topic: 'Convenções Particulares • Art. 123 CTN',
+                question: 'Contrato particular entre duas pessoas muda quem o Fisco pode cobrar?',
+                answer: `
+                    <p><strong>Não!</strong> Acordo entre particulares não altera o sujeito passivo perante a Fazenda, salvo disposição de lei em contrário (<span class="ctn-cite">CTN, art. 123</span>).</p>
+                `
+            },
+            {
+                id: 'd2_c5',
+                deckId: 'deck2',
+                topic: 'Efeitos da Solidariedade • Art. 125 CTN',
+                question: 'Na solidariedade tributária, se um paga ou recebe isenção/remissão, o que acontece com os outros?',
+                answer: `
+                    <p>Pagamento feito por um aproveita a todos; isenção ou remissão só beneficia os outros se for <strong>objetiva</strong> (ligada ao objeto/operação) — se for <strong>pessoal</strong> de um, não passa para os demais (<span class="ctn-cite">CTN, art. 125</span>).</p>
+                `
+            },
+            {
+                id: 'd2_c6',
+                deckId: 'deck2',
+                topic: 'Interrupção da Prescrição • Arts. 125, III e 174 CTN',
+                question: 'Interromper a prescrição contra um devedor solidário atinge os outros?',
+                answer: `
+                    <p><strong>Sim!</strong> A interrupção da prescrição feita ou provocada contra um dos solidários aproveita/atinge os demais (<span class="ctn-cite">CTN, art. 125, III e art. 174, parágrafo único</span>).</p>
+                `
+            },
+            {
+                id: 'd2_c7',
+                deckId: 'deck2',
+                topic: 'Domicílio Tributário • Art. 127 CTN',
+                question: 'Qual o domicílio tributário quando a pessoa não escolhe ou o lugar é duvidoso (CTN, art. 127)?',
+                answer: `
+                    <p>Para <strong>pessoa física</strong>: residência habitual ou centro habitual de atividade. Para <strong>pessoa jurídica de direito privado</strong>: sede ou o local de cada estabelecimento quanto aos atos ali ocorridos. Para <strong>pessoa jurídica de direito público</strong>: qualquer de suas repartições no território da entidade. Se falhar, vale o lugar do fato gerador ou do bem (<span class="ctn-cite">CTN, art. 127</span>).</p>
+                `
+            },
+
+            // ================= DECK 3 (EXACT 21 CARDS REQUESTED) =================
+            {
+                id: 'd3_c1',
+                deckId: 'deck3',
+                topic: 'Disposição Geral • Art. 128 CTN',
+                question: 'Terceiro sem ligação com o fato gerador pode virar responsável tributário?',
+                answer: `
+                    <p><strong>NÃO.</strong> A lei precisa prever expressamente e exige <strong>vínculo do terceiro com o fato gerador</strong> (<span class="ctn-cite">Art. 128 CTN</span>).</p>
+                    <p class="mt-2">A lei pode excluir a responsabilidade do contribuinte ou atribuí-la a este em caráter supletivo.</p>
+                `
+            },
+            {
+                id: 'd3_c2',
+                deckId: 'deck3',
+                topic: 'Sucessores • Art. 129 CTN',
+                question: 'A responsabilidade dos sucessores (arts. 129-133) pega dívida de fato gerador que aconteceu DEPOIS do ato da sucessão?',
+                answer: `
+                    <p><strong>NÃO.</strong> Só pega créditos já constituídos, em curso de constituição ou surgidos de fatos geradores ocorridos <strong>ATÉ a data do ato de sucessão</strong> (<span class="ctn-cite">Art. 129 CTN</span>).</p>
+                `
+            },
+            {
+                id: 'd3_c3',
+                deckId: 'deck3',
+                topic: 'Adquirente de Imóvel • Art. 130 CTN',
+                question: 'Comprei um imóvel com IPTU atrasado sem certidão de quitação no título. Quem paga?',
+                answer: `
+                    <p><strong>VOCÊ</strong> (sub-roga na pessoa do adquirente), salvo se constar prova de quitação no título (<span class="ctn-cite">Art. 130 CTN</span>).</p>
+                    <p class="mt-2">Vale também para taxas pela prestação de serviços referentes a imóveis e contribuição de melhoria.</p>
+                `
+            },
+            {
+                id: 'd3_c4',
+                deckId: 'deck3',
+                topic: 'Arrematação em Hasta Pública • Art. 130, p.u. CTN',
+                question: 'Arrematei um imóvel em leilão judicial (hasta pública) com IPTU atrasado. A dívida recai sobre mim ou sobre o dinheiro que paguei?',
+                answer: `
+                    <p>Recai <strong>SOBRE O PREÇO</strong> (o dinheiro pago na arrematação se sub-roga), e <strong>NÃO</strong> sobre o bem arrematado (<span class="ctn-cite">Art. 130, parágrafo único CTN</span>).</p>
+                    <div class="exam-tip">
+                        <strong>Resumo:</strong> Quem arremata em leilão judicial leva o imóvel limpo de tributos anteriores!
+                    </div>
+                `
+            },
+            {
+                id: 'd3_c5',
+                deckId: 'deck3',
+                topic: 'Sucessão Causa Mortis • Art. 131, II e III CTN',
+                question: 'Morreu alguém devendo tributo. Até quando o espólio e o sucessor/meeiro respondem?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>ESPÓLIO:</strong> Responde pelos tributos devidos pelo <em>de cujus</em> até a data da abertura da sucessão (e responde pelos tributos até a partilha — <span class="ctn-cite">Art. 131, III</span>).</li>
+                        <li><strong>SUCESSOR / MEEIRO:</strong> Responde pelos tributos devidos até a data da partilha ou adjudicação, <strong>LIMITADO ao seu quinhão, legado ou meação</strong> (não é ilimitado! — <span class="ctn-cite">Art. 131, II</span>).</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd3_c6',
+                deckId: 'deck3',
+                topic: 'Sucessão Empresarial • Art. 132 CTN',
+                question: 'Empresa A incorporou ou fundiu com a B. Quem paga os tributos antigos?',
+                answer: `
+                    <p>A nova ou incorporadora responde pelos tributos devidos até a data do ato (<span class="ctn-cite">Art. 132 CTN</span>).</p>
+                    <p class="mt-2">Vale para <strong>PJ de direito privado</strong> (inclusive se sócio remanescente ou espólio continuar a atividade sob mesma/outra razão social ou firma individual), mas <strong>NÃO se aplica a PJ de direito público</strong>.</p>
+                `
+            },
+            {
+                id: 'd3_c7',
+                deckId: 'deck3',
+                topic: 'Multas na Sucessão Empresarial • Súmula 554 STJ',
+                question: 'Na sucessão empresarial, a empresa sucessora paga também MULTAS (moratórias ou punitivas) de fatos geradores anteriores?',
+                answer: `
+                    <p><strong>SIM (<span class="ctn-cite">Súmula 554 do STJ</span>).</strong></p>
+                    <p class="mt-2">A responsabilidade da sucessora abrange não apenas os tributos devidos pela sucedida, mas também as <strong>multas moratórias ou punitivas</strong> referentes a fatos geradores ocorridos até a data da sucessão.</p>
+                `
+            },
+            {
+                id: 'd3_c8',
+                deckId: 'deck3',
+                topic: 'Fundo de Comércio / Estabelecimento • Art. 133 CTN',
+                question: 'Comprei um ponto/estabelecimento comercial. Quando respondo INTEGRALMENTE, SUBSIDIARIAMENTE ou SOLIDARIAMENTE?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>INTEGRALMENTE:</strong> Se o vendedor <strong>parar de vez</strong> a exploração da atividade.</li>
+                        <li><strong>SUBSIDIARIAMENTE:</strong> Se o vendedor parar, mas abrir outro negócio em até <strong>6 MESES</strong> em qualquer ramo de comércio, indústria ou profissão.</li>
+                        <li><strong>SOLIDARIAMENTE (sem benefício de ordem):</strong> Se o vendedor <strong>continuar</strong> explorando atividade.</li>
+                    </ul>
+                    <div class="exam-tip">
+                        Vale mesmo se o comprador mudar o nome ou a razão social (<span class="ctn-cite">Art. 133 CTN</span>).
+                    </div>
+                `
+            },
+            {
+                id: 'd3_c9',
+                deckId: 'deck3',
+                topic: 'Falência e Recuperação Judicial • Art. 133, §§ 1º a 3º CTN',
+                question: 'Comprei unidade produtiva isolada (UPI) em recuperação judicial ou bem em falência. Assumo as dívidas tributárias antigas?',
+                answer: `
+                    <p><strong>Em regra NÃO (<span class="ctn-cite">Art. 133, § 1º CTN</span>).</strong></p>
+                    <p class="mt-2"><strong>EXCEÇÃO (vira responsável):</strong> Se o comprador for sócio da falida/recuperanda, sociedade controlada pelo devedor ou <strong>parente até o 4º GRAU</strong> do devedor ou de qualquer de seus sócios <em>(cuidado com a pegadinha de "2º grau")</em>.</p>
+                    <div class="exam-tip">
+                        Na falência, o dinheiro da venda fica retido em conta à disposição do juízo por <strong>1 ANO</strong>, pagando apenas créditos extraconcursais ou preferenciais ao tributário (<span class="ctn-cite">Art. 133, § 3º</span>).
+                    </div>
+                `
+            },
+            {
+                id: 'd3_c10',
+                deckId: 'deck3',
+                topic: 'Responsabilidade de Terceiros • Arts. 134 e 135 CTN',
+                question: 'Qual a diferença prática entre o art. 134 e o art. 135 do CTN?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>ART. 134:</strong> Só entra se for <strong>IMPOSSÍVEL</strong> cobrar do contribuinte + ato/omissão do terceiro (pais, tutores, inventariante, tabelião, sócio na liquidação de sociedade de pessoas). Responde só por <strong>multa MORATÓRIA</strong> (não punitiva).</li>
+                        <li><strong>ART. 135:</strong> Responsabilidade <strong>PESSOAL</strong> do gestor/diretor/mandatário quando agir com <strong>EXCESSO DE PODERES</strong> ou <strong>INFRAÇÃO À LEI, CONTRATO SOCIAL OU ESTATUTO</strong>.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd3_c11',
+                deckId: 'deck3',
+                topic: 'Inadimplemento da Sociedade • Súmula 430 STJ',
+                question: 'Só atrasar o pagamento do tributo pela empresa já faz o sócio-gerente virar responsável?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Súmula 430 do STJ</span>).</strong></p>
+                    <p class="mt-2">O mero inadimplemento da obrigação tributária pela sociedade <strong>NÃO gera</strong>, por si só, a responsabilidade solidária do sócio-gerente.</p>
+                `
+            },
+            {
+                id: 'd3_c12',
+                deckId: 'deck3',
+                topic: 'Dissolução Irregular • Súmula 435 STJ',
+                question: 'Empresa fechou as portas sem avisar o Fisco. O que acontece?',
+                answer: `
+                    <p>Presume-se <strong>DISSOLUÇÃO IRREGULAR (<span class="ctn-cite">Súmula 435 do STJ</span>)</strong>, o que legitima o redirecionamento da execução fiscal para o sócio-gerente.</p>
+                `
+            },
+            {
+                id: 'd3_c13',
+                deckId: 'deck3',
+                topic: 'Qual Sócio Responde? • Temas 962 e 981 STJ',
+                question: 'Qual sócio-gerente sofre o redirecionamento na dissolução irregular?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>RESPONDE (<span class="ctn-cite">Tema 981 STJ</span>):</strong> Quem tinha poderes de gerência <strong>NA ÉPOCA DA DISSOLUÇÃO</strong> (ou de sua presunção), mesmo que não gerisse na época do fato gerador.</li>
+                        <li><strong>NÃO RESPONDE (<span class="ctn-cite">Tema 962 STJ / Inf. 719</span>):</strong> Quem se retirou <strong>REGULARMENTE ANTES</strong> da dissolução sem culpa, mesmo que fosse gerente na época do fato gerador.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd3_c14',
+                deckId: 'deck3',
+                topic: 'Reserva de Lei Complementar • RE 562.276/PR (STF)',
+                question: 'O STF aceitou lei ordinária criando responsabilidade solidária automática de sócio fora do CTN?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">RE 562.276/PR</span> — Repercussão Geral).</strong></p>
+                    <p class="mt-2">O STF derrubou o art. 13 da Lei 8.620/93: responsabilidade tributária exige lei nos moldes do <strong>art. 135, III, do CTN</strong>.</p>
+                `
+            },
+            {
+                id: 'd3_c15',
+                deckId: 'deck3',
+                topic: 'Responsabilidade por Infrações • Art. 136 CTN',
+                question: 'Responsabilidade por infração tributária depende da intenção (dolo ou culpa)?',
+                answer: `
+                    <p><strong>Em regra NÃO (<span class="ctn-cite">Art. 136 CTN</span>).</strong></p>
+                    <p class="mt-2">Salvo disposição legal em contrário, é <strong>objetiva</strong>: independe da intenção do agente e da efetividade, natureza e extensão dos efeitos do ato.</p>
+                `
+            },
+            {
+                id: 'd3_c16',
+                deckId: 'deck3',
+                topic: 'Responsabilidade Pessoal do Agente • Art. 137 CTN',
+                question: 'Quando a responsabilidade por infração é PESSOAL do agente (art. 137)?',
+                answer: `
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li><strong>Crimes ou contravenções</strong> (salvo exercício regular de administração/função ou ordem expressa de quem de direito);</li>
+                        <li>Infrações em que o <strong>DOLO ESPECÍFICO</strong> seja elementar;</li>
+                        <li>Diretores/gerentes que agirem com dolo específico <strong>CONTRA a própria pessoa jurídica</strong> (não dolo genérico).</li>
+                    </ol>
+                `
+            },
+            {
+                id: 'd3_c17',
+                deckId: 'deck3',
+                topic: 'Denúncia Espontânea • Art. 138 CTN (LC 236/2026)',
+                question: 'O que é DENÚNCIA ESPONTÂNEA (art. 138, com redação da LC 236/2026)?',
+                answer: `
+                    <p>Confessar a infração <strong>ANTES</strong> de qualquer procedimento administrativo ou medida de fiscalização ligada a ela, acompanhada do pagamento do <strong>tributo + juros de mora</strong> (ou depósito do valor arbitrado, se depender de apuração).</p>
+                    <div class="exam-tip">
+                        <strong>Efeito (<span class="ctn-cite">Art. 138 CTN</span>):</strong> Exclui a responsabilidade pela infração, <strong>inclusive em relação à multa de mora</strong>.
+                    </div>
+                `
+            },
+            {
+                id: 'd3_c18',
+                deckId: 'deck3',
+                topic: 'Tributo Declarado e Pago Atrasado • Súmulas 360 e 436 STJ',
+                question: 'Tributo declarado em lançamento por homologação e pago atrasado (sem fiscalização prévia) dá direito à denúncia espontânea?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Súmula 360 do STJ</span>).</strong></p>
+                    <p class="mt-2">Se já foi declarado pelo contribuinte, o crédito já está constituído (<span class="ctn-cite">Súmula 436 do STJ</span>), então pagar depois do vencimento <strong>não afasta a multa</strong>.</p>
+                `
+            },
+            {
+                id: 'd3_c19',
+                deckId: 'deck3',
+                topic: 'Parcelamento vs. Retificação • Temas 101 e 385 STJ',
+                question: 'Pedir PARCELAMENTO do débito antes da fiscalização vale como denúncia espontânea?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Tema 101 do STJ</span>).</strong> Parcelar não é pagar à vista, logo não afasta a multa.</p>
+                    <div class="exam-tip">
+                        <strong>Exceção (<span class="ctn-cite">Tema 385 STJ</span>):</strong> Retificar declaração parcial e <strong>pagar à vista a diferença</strong> antes de qualquer fiscalização configura denúncia espontânea!
+                    </div>
+                `
+            },
+            {
+                id: 'd3_c20',
+                deckId: 'deck3',
+                topic: 'Substituição da CDA • Súmula 392 STJ',
+                question: 'A Fazenda pode trocar o DEVEDOR (sujeito passivo) na CDA até a sentença dos embargos?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Súmula 392 do STJ</span>).</strong></p>
+                    <p class="mt-2">A Fazenda pode substituir a CDA até a sentença dos embargos para corrigir erro material ou formal, mas é <strong>VEDADA a modificação do sujeito passivo</strong> da execução.</p>
+                `
+            },
+            {
+                id: 'd3_c21',
+                deckId: 'deck3',
+                topic: 'FGTS e CTN • Súmula 353 STJ',
+                question: 'As regras do Código Tributário Nacional (CTN) se aplicam às contribuições para o FGTS?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Súmula 353 do STJ</span>).</strong></p>
+                    <p class="mt-2">As disposições do CTN <strong>não se aplicam</strong> às contribuições para o FGTS (pois o FGTS tem natureza trabalhista/social, e não tributária).</p>
+                `
+            },
+
+            // ================= DECK 4 (EXACT 24 CARDS REQUESTED) =================
+            {
+                id: 'd4_c1',
+                deckId: 'deck4',
+                topic: 'Efeito da Suspensão • Art. 151, p.u. CTN',
+                question: 'O que significa SUSPENDER a exigibilidade do crédito tributário? O Fisco perde o direito de cobrar?',
+                answer: `
+                    <p><strong>Não perde</strong>, só dá um <strong>"pause" na cobrança</strong> (não pode ajuizar execução fiscal nem negar Certidão Positiva com Efeitos de Negativa — CPD-EN).</p>
+                    <div class="exam-tip">
+                        <strong>Atenção (<span class="ctn-cite">Art. 151, parágrafo único CTN</span>):</strong> Suspender a obrigação principal <strong>NÃO dispensa</strong> o contribuinte de cumprir as obrigações acessórias (ex.: emitir nota fiscal, entregar declaração).
+                    </div>
+                `
+            },
+            {
+                id: 'd4_c2',
+                deckId: 'deck4',
+                topic: 'Hipóteses de Suspensão • Art. 151 CTN e LC 236/2026',
+                question: 'Quais são as causas de SUSPENSÃO da exigibilidade (art. 151 do CTN, atualizado pela LC 236/2026)?',
+                answer: `
+                    <p>O clássico <strong>MO-DE-RE-CO-PA</strong> + novidades da <span class="ctn-cite">LC 236/2026</span>:</p>
+                    <ul class="list-disc pl-5 space-y-1 mt-1.5">
+                        <li><strong>MO</strong>ratória;</li>
+                        <li><strong>DE</strong>pósito do montante integral (em dinheiro — <span class="ctn-cite">Súmula 112 STJ</span>);</li>
+                        <li><strong>RE</strong>clamações, impugnações, recursos e manifestação de inconformidade no processo administrativo;</li>
+                        <li><strong>CO</strong>ncessão de liminar em MS ou liminar/tutela provisória em outras ações judiciais;</li>
+                        <li><strong>PA</strong>rcelamento;</li>
+                        <li><strong>Novidades (<span class="ctn-cite">LC 236/2026</span>):</strong> instituição de arbitragem especial tributária/aduaneira, proposta de transação aceita, acordo de mediação (até eventual dissolução) e aceitação de seguro-garantia ou carta de fiança em execução fiscal.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd4_c3',
+                deckId: 'deck4',
+                topic: 'Depósito vs. Garantia • Súmula 112 STJ e LC 236/2026',
+                question: 'Fiança bancária ou seguro-garantia substituem o depósito integral para suspender o crédito antes da execução fiscal?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Súmula 112 do STJ</span>).</strong> Para suspender fora da execução fiscal, o depósito tem que ser <strong>integral E em dinheiro</strong>.</p>
+                    <div class="exam-tip">
+                        <strong>Detalhe da <span class="ctn-cite">LC 236/2026</span>:</strong> A aceitação, pelo credor, de apólice de seguro-garantia ou carta de fiança bancária <em>oferecidas em execução fiscal</em> suspende a exigibilidade enquanto estiverem vigentes e sem sinistro.
+                    </div>
+                `
+            },
+            {
+                id: 'd4_c4',
+                deckId: 'deck4',
+                topic: 'Vedação de Depósito Prévio • SV 21 e SV 28 STF',
+                question: 'O Fisco pode exigir depósito prévio ou garantia de bens para aceitar recurso administrativo ou ação judicial?',
+                answer: `
+                    <p><strong>NÃO!</strong> É inconstitucional exigir:</p>
+                    <ul class="list-disc pl-5 space-y-1.5 mt-1.5">
+                        <li>Depósito ou arrolamento prévio de dinheiro/bens para admissibilidade de <strong>recurso administrativo</strong> (<span class="ctn-cite">Súmula Vinculante 21 STF</span>);</li>
+                        <li>Depósito prévio como requisito de admissibilidade de <strong>ação judicial</strong> discutindo tributo (<span class="ctn-cite">Súmula Vinculante 28 STF</span>).</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd4_c5',
+                deckId: 'deck4',
+                topic: 'Moratória Geral vs. Individual • Arts. 152 a 155 CTN',
+                question: 'Qual a diferença entre Moratória Geral e Moratória Individual? Quem concede?',
+                answer: `
+                    <p>Moratória é "empurrar o vencimento com a barriga" (adiar o prazo de pagamento):</p>
+                    <ul class="list-disc pl-5 space-y-1.5 mt-1.5">
+                        <li><strong>Geral:</strong> concedida por <strong>LEI</strong> do ente que criou o tributo (exceção: a União pode conceder sobre tributo estadual/municipal se conceder também sobre tributos federais e obrigações de direito privado — <span class="ctn-cite">Art. 152, I, b</span>).</li>
+                        <li><strong>Individual:</strong> concedida por <strong>DESPACHO</strong> da autoridade administrativa, autorizada por lei (não gera direito adquirido).</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd4_c6',
+                deckId: 'deck4',
+                topic: 'Alcance e Fraude na Moratória • Arts. 154 e 155 CTN',
+                question: 'A moratória abrange tributos que surgirem DEPOIS da lei ou do despacho que a concedeu?',
+                answer: `
+                    <p><strong>NÃO</strong> (salvo lei em contrário — <span class="ctn-cite">Art. 154 CTN</span>). Ela só vale para créditos já constituídos até a data da lei ou do despacho.</p>
+                    <div class="exam-tip">
+                        <strong>Fraude/Dolo (<span class="ctn-cite">Art. 154, p.u. e Art. 155</span>):</strong> Nunca aproveita a quem agiu com dolo, fraude ou simulação. Se descobrir fraude, revoga-se de ofício, cobra tudo com juros e multa, e o tempo passado <strong>não conta para prescrição</strong>.
+                    </div>
+                `
+            },
+            {
+                id: 'd4_c7',
+                deckId: 'deck4',
+                topic: 'Parcelamento • Art. 155-A CTN',
+                question: 'O parcelamento perdoa juros e multas automaticamente?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Art. 155-A CTN</span>).</strong></p>
+                    <p class="mt-2">Salvo disposição de lei específica em contrário, o parcelamento <strong>não exclui</strong> a incidência de juros e multas, e a ele se aplicam subsidiariamente as disposições do CTN relativas à moratória.</p>
+                `
+            },
+            {
+                id: 'd4_c8',
+                deckId: 'deck4',
+                topic: 'Liminar e Multa de Mora • Art. 63 Lei 9.430 / CTN',
+                question: 'Se eu entrar com ação judicial e ganhar liminar ou tutela provisória, fico livre da multa de mora se perder lá na frente?',
+                answer: `
+                    <p><strong>SIM, durante a vigência da medida!</strong></p>
+                    <p class="mt-2">A liminar ou tutela provisória <strong>interrompe a incidência da multa de mora</strong> desde a concessão da medida até <strong>30 dias</strong> após a publicação da decisão que considerar devido o tributo.</p>
+                `
+            },
+            {
+                id: 'd4_c9',
+                deckId: 'deck4',
+                topic: 'Causas de Extinção • Art. 156 CTN e LC 236/2026',
+                question: 'Quais são as principais causas de EXTINÇÃO do crédito tributário (art. 156 do CTN + LC 236/2026)?',
+                answer: `
+                    <p>Extinguir = <strong>matar a dívida de vez</strong> (<span class="ctn-cite">Art. 156 CTN</span>):</p>
+                    <ul class="list-disc pl-5 space-y-1 mt-1.5 text-xs sm:text-sm">
+                        <li>Pagamento, Compensação, Transação e Remissão (perdão);</li>
+                        <li>Prescrição e Decadência;</li>
+                        <li>Conversão de depósito em renda e Pagamento antecipado + homologação;</li>
+                        <li>Consignação em pagamento julgada procedente;</li>
+                        <li>Decisão administrativa irreformável ou judicial passada em julgado;</li>
+                        <li>Dação em pagamento de <strong>bens IMÓVEIS</strong>;</li>
+                        <li><strong>Novidades (<span class="ctn-cite">LC 236/2026</span>):</strong> sentença arbitral favorável transitada em julgado e cumprimento de acordo de mediação.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd4_c10',
+                deckId: 'deck4',
+                topic: 'Dação em Pagamento • Art. 156, XI CTN',
+                question: 'Dação em pagamento de bens MÓVEIS (ex.: entregar carros ou computadores) extingue o crédito tributário?',
+                answer: `
+                    <p><strong>NÃO!</strong> O CTN (<span class="ctn-cite">Art. 156, XI</span>) só permite dação em pagamento de <strong>bens IMÓVEIS</strong>, na forma e condições estabelecidas em lei.</p>
+                    <div class="exam-tip">
+                        <strong>Pegadinha clássica:</strong> Trocar "bens imóveis" por "bens móveis"!
+                    </div>
+                `
+            },
+            {
+                id: 'd4_c11',
+                deckId: 'deck4',
+                topic: 'Presunção de Pagamento • Art. 158 CTN',
+                question: 'Paguei a parcela de 2026 do IPTU. Isso presume que paguei as parcelas atrasadas de 2024 e 2025?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Art. 158 CTN</span>).</strong></p>
+                    <p class="mt-2">O pagamento de um crédito <strong>não</strong> importa presunção de pagamento de outros créditos referentes ao mesmo tributo ou a outros tributos.</p>
+                `
+            },
+            {
+                id: 'd4_c12',
+                deckId: 'deck4',
+                topic: 'Vencimento e Juros Padrão • Arts. 160 e 161 CTN',
+                question: 'Se a lei não disser o dia do vencimento do tributo, quando ele vence? E qual o juro de mora padrão?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Vencimento (<span class="ctn-cite">Art. 160 CTN</span>):</strong> <strong>30 dias</strong> depois da data em que se considera o sujeito passivo notificado do lançamento.</li>
+                        <li><strong>Juros de mora padrão (<span class="ctn-cite">Art. 161, § 1º CTN</span>):</strong> <strong>1% ao mês</strong> (se a lei não dispuser de modo diverso), qualquer que seja o motivo da falta.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd4_c13',
+                deckId: 'deck4',
+                topic: 'Repetição de Indébito • Arts. 165, 168 e 169 CTN',
+                question: 'Paguei tributo indevido ou a maior. Preciso ter reclamado ("protesto prévio") na hora de pagar para pedir de volta? Qual o prazo?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Protesto prévio:</strong> <strong>NÃO precisa</strong> (<span class="ctn-cite">Art. 165 CTN</span>).</li>
+                        <li><strong>Prazo para pedir restituição:</strong> <strong>5 anos</strong> contados da extinção do crédito / pagamento indevido (<span class="ctn-cite">Art. 168 CTN</span>).</li>
+                        <li><strong>Se o Fisco negar no administrativo:</strong> você tem <strong>2 anos</strong> para entrar com ação anulatória (<span class="ctn-cite">Art. 169 CTN</span>).</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd4_c14',
+                deckId: 'deck4',
+                topic: 'Pedido Administrativo e Prescrição • Súmula 625 STJ',
+                question: 'Pedido administrativo de restituição ou compensação INTERROMPE o prazo de 5 anos para entrar com ação judicial de repetição de indébito?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Súmula 625 do STJ</span>)!</strong></p>
+                    <p class="mt-2">O pedido administrativo de compensação ou restituição <strong>não interrompe</strong> o prazo prescricional de 5 anos para a ação judicial de repetição de indébito (o relógio continua correndo normalmente).</p>
+                `
+            },
+            {
+                id: 'd4_c15',
+                deckId: 'deck4',
+                topic: 'Tributos Indiretos • Art. 166 CTN e Súmula 546 STF',
+                question: 'Em tributo indireto (ex.: ICMS, IPI — embutido no preço da mercadoria), a loja pode pedir restituição do que pagou a mais?',
+                answer: `
+                    <p><strong>Só se provar</strong> que <strong>assumiu o encargo</strong> (não repassou ao consumidor no preço) OU se tiver <strong>autorização expressa</strong> de quem pagou (<span class="ctn-cite">Art. 166 CTN</span> e <span class="ctn-cite">Súmula 546 STF</span>).</p>
+                `
+            },
+            {
+                id: 'd4_c16',
+                deckId: 'deck4',
+                topic: 'Correção e Juros no Indébito • Súmulas 162 e 188 STJ',
+                question: 'Na restituição de indébito (devolução de dinheiro ao contribuinte), a partir de quando correm a correção monetária e os juros de mora?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Correção monetária (<span class="ctn-cite">Súmula 162 STJ</span>):</strong> desde o <strong>pagamento indevido</strong>.</li>
+                        <li><strong>Juros de mora (<span class="ctn-cite">Súmula 188 STJ</span>):</strong> somente a partir do <strong>trânsito em julgado</strong> da sentença.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd4_c17',
+                deckId: 'deck4',
+                topic: 'Compensação e MS • Art. 170-A CTN e Súmulas STJ',
+                question: 'Posso usar compensação tributária antes do trânsito em julgado da ação judicial em que discuto o tributo?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Art. 170-A do CTN</span>).</strong> É proibida a compensação antes do trânsito em julgado.</p>
+                    <div class="exam-tip">
+                        <strong>Súmulas do STJ:</strong> Mandado de Segurança serve para <strong>declarar o direito</strong> à compensação (<span class="ctn-cite">Súmula 213 STJ</span>), mas <strong>NÃO</strong> serve para convalidar compensação já feita por conta própria (<span class="ctn-cite">Súmula 460 STJ</span>).
+                    </div>
+                `
+            },
+            {
+                id: 'd4_c18',
+                deckId: 'deck4',
+                topic: 'Decadência vs. Prescrição • Arts. 173 e 174 CTN',
+                question: 'Qual a diferença entre DECADÊNCIA e PRESCRIÇÃO no Direito Tributário?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Decadência (5 anos — <span class="ctn-cite">Art. 173</span>):</strong> prazo para o Fisco <strong>constituir</strong> o crédito (fazer o lançamento). Conta-se, em regra, do <strong>1º dia do exercício seguinte</strong> àquele em que o lançamento poderia ter sido feito (ou da decisão definitiva que anulou lançamento anterior por <strong>vício formal</strong>).</li>
+                        <li><strong>Prescrição (5 anos — <span class="ctn-cite">Art. 174</span>):</strong> prazo para o Fisco <strong>cobrar na Justiça</strong> (execução fiscal) após a constituição definitiva do crédito.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd4_c19',
+                deckId: 'deck4',
+                topic: 'Decadência sem Declaração • Súmula 555 STJ',
+                question: 'Tributo por homologação SEM declaração do contribuinte: como conta o prazo de 5 anos da decadência?',
+                answer: `
+                    <p>Conta exclusivamente pelo <strong><span class="ctn-cite">Art. 173, I do CTN</span></strong> (1º dia do exercício seguinte) — <strong><span class="ctn-cite">Súmula 555 do STJ</span></strong>.</p>
+                    <div class="exam-tip">
+                        Só conta da data do fato gerador (<span class="ctn-cite">Art. 150, § 4º</span>) quando o contribuinte <strong>declara e antecipa</strong> algum pagamento sem dolo, fraude ou simulação.
+                    </div>
+                `
+            },
+            {
+                id: 'd4_c20',
+                deckId: 'deck4',
+                topic: 'Prescrição Intercorrente • Súmula 314 e Temas 566-568 STJ',
+                question: 'Como funciona a prescrição intercorrente na execução fiscal quando não se acham bens do devedor?',
+                answer: `
+                    <p>Não acharam bens? O processo suspende por <strong>1 ano</strong> automaticamente a partir da ciência do Fisco (<span class="ctn-cite">Súmula 314</span> e <span class="ctn-cite">Tema 566 STJ</span>).</p>
+                    <p class="mt-2">Acabou esse 1 ano, começa a correr automaticamente a <strong>prescrição intercorrente de 5 anos</strong> (mesmo sem despacho do juiz — <span class="ctn-cite">Tema 567 STJ</span>). Só interrompe com <strong>efetiva citação ou penhora de bens</strong> (mero pedido de penhora não interrompe — <span class="ctn-cite">Tema 568 STJ</span>).</p>
+                `
+            },
+            {
+                id: 'd4_c21',
+                deckId: 'deck4',
+                topic: 'Reserva de Lei Complementar • SV 8 STF',
+                question: 'Lei ordinária pode criar prazo diferente de 5 anos para prescrição ou decadência tributária?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Súmula Vinculante 8 do STF</span>)!</strong></p>
+                    <p class="mt-2">Prescrição e decadência em matéria tributária exigem <strong>Lei Complementar</strong> (CTN). Por isso os prazos de 10 anos da Lei 8.212/91 foram declarados inconstitucionais.</p>
+                `
+            },
+            {
+                id: 'd4_c22',
+                deckId: 'deck4',
+                topic: 'Exclusão do Crédito • Art. 175 CTN',
+                question: 'O que é EXCLUSÃO do crédito tributário (art. 175) e quais são suas duas únicas espécies?',
+                answer: `
+                    <p>Excluir é <strong>impedir que o crédito tributário seja constituído</strong> (o fato gerador até acontece, mas a lei barra o lançamento). Só existem <strong>duas</strong> (<span class="ctn-cite">Art. 175 CTN</span>):</p>
+                    <ol class="list-decimal pl-5 space-y-1 mt-1.5">
+                        <li><strong>Isenção</strong> (dispensa o pagamento do tributo);</li>
+                        <li><strong>Anistia</strong> (perdoa a <strong>multa/infração</strong> antes de virar crédito).</li>
+                    </ol>
+                    <div class="exam-tip">
+                        <strong>Macete:</strong> "E<strong>X</strong>clusão = <strong>I</strong>senção e <strong>A**nistia" (não dispensa obrigações acessórias!).
+                    </div>
+                `
+            },
+            {
+                id: 'd4_c23',
+                deckId: 'deck4',
+                topic: 'Extensão da Isenção • Art. 177 CTN',
+                question: 'Isenção vale para taxas, contribuições de melhoria e tributos criados depois dela?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Art. 177 CTN</span>)!</strong></p>
+                    <p class="mt-2">Salvo disposição de lei em contrário, a isenção <strong>NÃO</strong> se estende às taxas, às contribuições de melhoria nem aos tributos instituídos posteriormente à sua concessão. <em>(Pegadinha clássica afirmar que ela se estende!)</em></p>
+                `
+            },
+            {
+                id: 'd4_c24',
+                deckId: 'deck4',
+                topic: 'Revogação da Isenção e Limites da Anistia • Arts. 178 e 180 CTN',
+                question: 'Quando a isenção pode ser revogada a qualquer tempo e o que a anistia NÃO cobre?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Isenção (<span class="ctn-cite">Art. 178 CTN</span> e <span class="ctn-cite">Súmula 544 STF</span>):</strong> pode ser revogada por lei a qualquer tempo, <strong>EXCETO</strong> se concedida por <strong>prazo certo E sob condições onerosas</strong> (aí gera direito adquirido).</li>
+                        <li><strong>Anistia (<span class="ctn-cite">Art. 180 CTN</span>):</strong> só cobre infrações cometidas <strong>antes</strong> da lei (nunca futuras!) e <strong>NÃO</strong> se aplica a crimes, contravenções, dolo, fraude ou simulação.</li>
+                    </ul>
+                `
+            },
+
+            // ================= DECK 5 (7 CARDS) =================
+            {
+                id: 'd5_c1',
+                deckId: 'deck5',
+                topic: 'Fraude à Execução Fiscal • Art. 185 CTN',
+                question: 'A partir de que momento a venda de bens pelo devedor do Fisco presume-se fraudulenta? Precisa registrar penhora?',
+                answer: `
+                    <p>Presume-se fraudulenta a alienação ou oneração de bens a partir da <strong>INSCRIÇÃO EM DÍVIDA ATIVA</strong> (<span class="ctn-cite">Art. 185 CTN</span>), salvo se o devedor reservar bens suficientes para pagar toda a dívida.</p>
+                    <div class="exam-tip">
+                        <strong>Súmula 375 STJ NÃO se aplica:</strong> Na execução fiscal, <strong>não precisa</strong> de registro de penhora nem de prova de má-fé do comprador! Basta a inscrição em Dívida Ativa anterior à venda.
+                    </div>
+                `
+            },
+            {
+                id: 'd5_c2',
+                deckId: 'deck5',
+                topic: 'Indisponibilidade de Bens • Art. 185-A CTN',
+                question: 'Quando o juiz decreta a indisponibilidade universal de bens e direitos do devedor na Execução Fiscal (Art. 185-A)?',
+                answer: `
+                    <p>Quando o devedor tributário, <strong>devidamente citado</strong>, <strong>não pagar</strong> nem <strong>apresentar bens à penhora</strong> no prazo legal e <strong>não forem encontrados bens penhoráveis</strong> (<span class="ctn-cite">Art. 185-A CTN</span>).</p>
+                    <p class="mt-2">A indisponibilidade limita-se ao valor total exigível, devendo o juiz determinar o imediato levantamento do que exceder.</p>
+                `
+            },
+            {
+                id: 'd5_c3',
+                deckId: 'deck5',
+                topic: 'Ordem de Preferência • Art. 186 CTN',
+                question: 'Quem ganha do Crédito Tributário na ordem de preferência geral e na Falência?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Regra Geral (<span class="ctn-cite">Art. 186</span>):</strong> Crédito tributário ganha de tudo, <strong>EXCETO créditos trabalhistas e de acidente de trabalho</strong>.</li>
+                        <li><strong>Na Falência (<span class="ctn-cite">Art. 186, parágrafo único</span>):</strong> Perde também para: (1) créditos extraconcursais e restituições; (2) trabalhistas até 150 SM/acidentários; e (3) <strong>garantia real</strong> (até o limite do bem gravado).</li>
+                    </ul>
+                    <div class="exam-tip">
+                        Na falência, a <strong>multa tributária</strong> fica lá no fim: prefere apenas aos créditos subordinados!
+                    </div>
+                `
+            },
+            {
+                id: 'd5_c4',
+                deckId: 'deck5',
+                topic: 'Concurso de Entes • Art. 187, p.u. CTN e ADPF 357',
+                question: 'Na cobrança judicial, a União tem preferência sobre Estados e Municípios?',
+                answer: `
+                    <p><strong>NÃO!</strong> Embora o texto antigo do <span class="ctn-cite">Art. 187, parágrafo único CTN</span> colocasse a União em 1º lugar, o STF na <strong>ADPF 357</strong> declarou que esse dispositivo <strong>NÃO foi recepcionado pela CF/88</strong>.</p>
+                    <p class="mt-2">Hoje, União, Estados, DF e Municípios estão em <strong>pé de igualdade</strong> (sem hierarquia entre eles).</p>
+                `
+            },
+            {
+                id: 'd5_c5',
+                deckId: 'deck5',
+                topic: 'Fiscalização e Sigilo • Arts. 195 e 198 CTN',
+                question: 'Empresário pode negar livros fiscais ao Auditor alegando sigilo comercial? E quando o Fisco pode quebrar o sigilo fiscal?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Sigilo Comercial (<span class="ctn-cite">Art. 195</span>):</strong> <strong>Não vale</strong> contra o Fisco! Livros obrigatórios devem ser guardados até ocorrer a prescrição (<span class="ctn-cite">Súmula 439 STF</span>). <em>(Já o sigilo profissional legal, como advogado/médico, é respeitado — Art. 197, p.u.)</em>.</li>
+                        <li><strong>Exceções ao Sigilo Fiscal (<span class="ctn-cite">Art. 198</span>):</strong> Requisição judicial; solicitação administrativa com processo instaurado; representação fiscal para fins penais; inscrição em Dívida Ativa; parcelamento/moratória e incentivo fiscal de PJ.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd5_c6',
+                deckId: 'deck5',
+                topic: 'Dívida Ativa (CDA) • Art. 204 CTN',
+                question: 'Qual a força da presunção de certeza e liquidez da Certidão de Dívida Ativa (CDA)?',
+                answer: `
+                    <p>Presunção <strong>RELATIVA (<em>juris tantum</em>)</strong> de certeza e liquidez (<span class="ctn-cite">Art. 204 CTN</span>), com efeito de prova pré-constituída.</p>
+                    <p class="mt-2">Pode ser derrubada por <strong>prova inequívoca</strong> a cargo do sujeito passivo ou de terceiro interessado.</p>
+                `
+            },
+            {
+                id: 'd5_c7',
+                deckId: 'deck5',
+                topic: 'Certidões Negativas (CND e CPD-EN) • Arts. 205 e 206 CTN',
+                question: 'Em quais 3 casos o contribuinte tem direito à Certidão Positiva com Efeitos de Negativa (CPD-EN) e qual o prazo para expedição?',
+                answer: `
+                    <p>Cabe <strong>CPD-EN (<span class="ctn-cite">Art. 206 CTN</span>)</strong> quando constarem créditos:</p>
+                    <ol class="list-decimal pl-5 space-y-1 mt-1">
+                        <li><strong>Não vencidos</strong> (vincendos);</li>
+                        <li>Em execução fiscal com <strong>penhora efetivada</strong>;</li>
+                        <li>Com <strong>exigibilidade suspensa</strong> (<span class="ctn-cite">Art. 151 CTN</span>).</li>
+                    </ol>
+                    <div class="exam-tip">
+                        <strong>Prazo (<span class="ctn-cite">Art. 205, parágrafo único</span>):</strong> A certidão deve ser fornecida em até <strong>10 dias</strong> da entrada do requerimento.
+                    </div>
+                `
+            },
+
+            // ================= DECK 5 (EXACT 18 CARDS REQUESTED) =================
+            {
+                id: 'd5_c1',
+                deckId: 'deck5',
+                topic: 'Administração Tributária • Dimensões',
+                question: 'O que faz a Administração Tributária?',
+                answer: `
+                    <p>Coloca a competência tributária em prática por meio de <strong>3 frentes</strong>:</p>
+                    <ol class="list-decimal pl-5 space-y-1 mt-1.5">
+                        <li><strong>Fiscalização</strong> (conferir se o contribuinte cumpriu tudo certo);</li>
+                        <li><strong>Cobrança</strong> (exigir o crédito inscrito em dívida ativa);</li>
+                        <li><strong>Verificação da regularidade fiscal</strong> (expedição de certidões).</li>
+                    </ol>
+                `
+            },
+            {
+                id: 'd5_c2',
+                deckId: 'deck5',
+                topic: 'Fiscalização • Procedimento e Deveres',
+                question: 'Fiscalização tributária é processo contencioso ou procedimento administrativo?',
+                answer: `
+                    <p>É <strong>procedimento administrativo</strong> (de ofício, sem lide prévia).</p>
+                    <p class="mt-2">O sujeito passivo deve colaborar e franquear acesso a <strong>livros, documentos, papéis, arquivos e mercadorias</strong> dentro do prazo legal de guarda.</p>
+                `
+            },
+            {
+                id: 'd5_c3',
+                deckId: 'deck5',
+                topic: 'Fiscalização • Organização e Termo',
+                question: 'Quem pode conduzir a fiscalização e como ela se organiza?',
+                answer: `
+                    <p>É conduzida por <strong>servidores de carreira competentes</strong>, guiados por <strong>Termo de Fiscalização</strong> que marca início, fim e o <strong>escopo/alcance material</strong> do procedimento.</p>
+                `
+            },
+            {
+                id: 'd5_c4',
+                deckId: 'deck5',
+                topic: 'Fiscalização • Art. 195 CTN',
+                question: 'O sujeito passivo pode esconder documentos ou negar fiscalização alegando sigilo comercial/privado?',
+                answer: `
+                    <p><strong>NÃO (<span class="ctn-cite">Art. 195 CTN</span>).</strong></p>
+                    <p class="mt-2">Não se aplicam disposições legais excludentes ou limitativas do direito de examinar mercadorias, livros, arquivos, documentos, papéis e efeitos comerciais ou fiscais.</p>
+                `
+            },
+            {
+                id: 'd5_c5',
+                deckId: 'deck5',
+                topic: 'Fiscalização • Força Pública (Art. 200 CTN)',
+                question: 'Se o contribuinte ou terceiro dificultar a fiscalização, o Fisco pode pedir ajuda à polícia?',
+                answer: `
+                    <p><strong>SIM (<span class="ctn-cite">Art. 200 CTN</span>).</strong></p>
+                    <p class="mt-2">A autoridade administrativa pode requisitar auxílio de <strong>força pública</strong> federal, estadual ou municipal quando vítima de embaraço ou desacato no exercício das funções, ou quando necessário à efetivação de medida prevista na legislação tributária.</p>
+                `
+            },
+            {
+                id: 'd5_c6',
+                deckId: 'deck5',
+                topic: 'Fiscalização • Sigilo Bancário',
+                question: 'O Fisco pode quebrar sigilo bancário sem autorização judicial?',
+                answer: `
+                    <p>Em regra, a quebra de sigilo bancário depende de <strong>autorização judicial</strong>, ressalvadas as hipóteses legais em que a Administração Tributária pode requisitar informações diretamente às instituições financeiras mediante <strong>processo administrativo instaurado ou procedimento fiscal em curso</strong>, observados os limites constitucionais e legais (como o dever de sigilo funcional de quem recebe os dados).</p>
+                `
+            },
+            {
+                id: 'd5_c7',
+                deckId: 'deck5',
+                topic: 'Fiscalização • Imunidade Tributária',
+                question: 'Quem tem imunidade tributária escapa da fiscalização?',
+                answer: `
+                    <p><strong>NÃO.</strong></p>
+                    <p class="mt-2">A imunidade afasta o pagamento do tributo (limitação constitucional ao poder de tributar), mas <strong>não dispensa obrigações acessórias</strong> nem o controle e fiscalização do Fisco para verificar se os requisitos da imunidade são cumpridos.</p>
+                `
+            },
+            {
+                id: 'd5_c8',
+                deckId: 'deck5',
+                topic: 'Sigilo Fiscal • Art. 198 CTN',
+                question: 'Qual é a regra sobre sigilo fiscal da Administração Tributária e quando há exceção?',
+                answer: `
+                    <p>A regra é o <strong>sigilo</strong> (vedada a divulgação de informações sobre a situação econômica/financeira do sujeito passivo ou de terceiros e sobre a natureza e o estado de seus negócios/atividades — <span class="ctn-cite">Art. 198 CTN</span>).</p>
+                    <div class="exam-tip">
+                        <strong>Exceções:</strong> Requisição judicial, compartilhamento com outros entes/autoridades nos termos da lei, representação fiscal para fins penais, inscrição em dívida ativa e hipóteses ligadas a parcelamento/moratória conforme a lei.
+                    </div>
+                `
+            },
+            {
+                id: 'd5_c9',
+                deckId: 'deck5',
+                topic: 'Cobrança • CDA (Art. 204 CTN)',
+                question: 'Qual é o título executivo que formaliza a cobrança do crédito inscrito em dívida ativa?',
+                answer: `
+                    <p>A <strong>Certidão de Dívida Ativa (CDA)</strong>, que goza de <strong>presunção relativa de liquidez e certeza</strong> e serve de <strong>título executivo extrajudicial</strong> na execução fiscal (<span class="ctn-cite">Art. 204 CTN</span>).</p>
+                `
+            },
+            {
+                id: 'd5_c10',
+                deckId: 'deck5',
+                topic: 'Cobrança • Requisitos da CDA (Art. 202 CTN)',
+                question: 'Quais são os requisitos essenciais da CDA segundo o art. 202 do CTN?',
+                answer: `
+                    <p>Deve conter (<span class="ctn-cite">Art. 202 CTN</span>):</p>
+                    <ol class="list-decimal pl-5 space-y-1 mt-1.5 text-xs sm:text-sm">
+                        <li>Nome do devedor, corresponsáveis (se houver) e domicílio ou residência;</li>
+                        <li>Quantia devida e maneira de calcular juros de mora acrescidos;</li>
+                        <li>Origem e natureza do crédito e menção da lei em que seja fundado;</li>
+                        <li>Data da inscrição;</li>
+                        <li>Número do processo administrativo de que se originou o crédito (quando houver);</li>
+                        <li>Indicação do livro e da folha da inscrição.</li>
+                    </ol>
+                `
+            },
+            {
+                id: 'd5_c11',
+                deckId: 'deck5',
+                topic: 'Garantias • Fraude à Execução (Art. 185 CTN)',
+                question: 'A inscrição em dívida ativa afeta a livre disposição de bens pelo devedor?',
+                answer: `
+                    <p>A dívida ativa regularmente inscrita goza de presunção de certeza e liquidez; a alienação ou oneração de bens ou rendas por sujeito passivo em débito com a Fazenda Pública pode configurar <strong>fraude à execução</strong> nos termos do <span class="ctn-cite">Art. 185 do CTN</span> (quando já inscrito o crédito tributário, salvo reserva de bens ou recursos suficientes ao pagamento).</p>
+                `
+            },
+            {
+                id: 'd5_c12',
+                deckId: 'deck5',
+                topic: 'Regularidade Fiscal • Espécies de Certidão',
+                question: 'Quais são os 3 tipos de certidão de regularidade fiscal?',
+                answer: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Certidão Negativa (CND):</strong> não há débito;</li>
+                        <li><strong>Certidão Positiva com Efeitos de Negativa (CPEN):</strong> existe débito, mas está com exigibilidade suspensa (ex.: parcelamento, liminar, depósito integral) ou garantido/regular nos termos da lei;</li>
+                        <li><strong>Certidão Positiva:</strong> há débito vencido e exigível.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'd5_c13',
+                deckId: 'deck5',
+                topic: 'Regularidade Fiscal • Prazo de Emissão (Art. 205 CTN)',
+                question: 'Qual é o prazo legal para a Administração emitir a certidão de regularidade fiscal?',
+                answer: `
+                    <p>Até <strong>10 dias úteis</strong> contados da data do requerimento devidamente instruído (<span class="ctn-cite">Art. 205 do CTN</span>).</p>
+                `
+            },
+            {
+                id: 'd5_c14',
+                deckId: 'deck5',
+                topic: 'Regularidade Fiscal • Mandado de Segurança',
+                question: 'Se o Fisco demorar além do prazo ou negar indevidamente a certidão, o que o contribuinte pode fazer?',
+                answer: `
+                    <p>Pode impetrar <strong>Mandado de Segurança</strong> para proteger seu direito líquido e certo à expedição da certidão quando preenchidos os requisitos legais.</p>
+                `
+            },
+            {
+                id: 'd5_c15',
+                deckId: 'deck5',
+                topic: 'Regularidade Fiscal • Gratuidade (CF, Art. 5º, XXXIV, b)',
+                question: 'A Administração pode cobrar taxa pela emissão de certidão de regularidade fiscal?',
+                answer: `
+                    <p><strong>NÃO.</strong></p>
+                    <p class="mt-2">É vedada a cobrança de taxa para a expedição de certidões para defesa de direitos e esclarecimento de situações de interesse pessoal (<span class="ctn-cite">Art. 5º, XXXIV, 'b', CF</span>, e disciplina aplicável às certidões fiscais).</p>
+                `
+            },
+            {
+                id: 'd5_c16',
+                deckId: 'deck5',
+                topic: 'Regularidade Fiscal • Finalidade Prática',
+                question: 'Para que serve na prática ter certidão regular (negativa ou positiva com efeito de negativa)?',
+                answer: `
+                    <p>É exigida em <strong>licitações e contratos administrativos</strong>, obtenção de <strong>empréstimos/financiamentos públicos</strong>, concessão de <strong>benefícios fiscais</strong>, <strong>moratória</strong> e outras operações que exijam regularidade fiscal.</p>
+                `
+            },
+            {
+                id: 'd5_c17',
+                deckId: 'deck5',
+                topic: 'Certidões • Responsabilidade do Servidor (Art. 208 CTN)',
+                question: 'O que acontece se um servidor emitir certidão com erro, dolo ou fraude?',
+                answer: `
+                    <p>O servidor que, por culpa ou dolo, emitir certidão que ateste falsamente a quitação ou regularidade <strong>responde pessoalmente pelo crédito tributário e juros de mora acrescidos</strong>, sem prejuízo das sanções administrativas, civis e penais cabíveis (<span class="ctn-cite">Art. 208 CTN</span>).</p>
+                `
+            },
+            {
+                id: 'd5_c18',
+                deckId: 'deck5',
+                topic: 'Preferências • Concurso de Credores (Arts. 186 e 187 CTN)',
+                question: 'No concurso de credores/preferências do crédito tributário (CTN, arts. 186 e 187), o crédito tributário prefere a quais créditos?',
+                answer: `
+                    <p>O crédito tributário prefere a qualquer outro, seja qual for sua natureza ou o tempo de sua constituição, ressalvados os <strong>créditos decorrentes da legislação do trabalho ou do acidente de trabalho</strong> (e, na falência, observada a ordem legal de créditos extraconcursais e trabalhistas — <span class="ctn-cite">Arts. 186 e 187 CTN</span>).</p>
+                `
+            }
+        ];
+
+        // 3. STATE MANAGEMENT (Updated key to v6 to force immediate load of updated cards)
+        const STORAGE_KEY = 'jurisanki_ctn_v6';
+        let appState = {
+            cards: [], // { ...cardData, status: 'new' | 'learning' | 'mastered', rating: 0..4, custom: boolean }
+            theme: 'light'
+        };
+
+        // Current Study Session State
+        let session = {
+            activeDeckId: 'all', // 'all' or 'deck1'..'deck5'
+            filter: 'all',       // 'all' | 'pending' | 'hard'
+            queue: [],
+            currentIndex: 0,
+            isFlipped: false
+        };
+
+        // 4. INITIALIZATION
+        function initApp() {
+            loadState();
+            applyTheme(appState.theme);
+            renderDashboard();
+            setupKeyboardShortcuts();
+        }
+
+        function loadState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    appState.theme = parsed.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                    
+                    // Merge saved progress with INITIAL_CARDS (in case new default cards are added)
+                    const savedMap = new Map((parsed.cards || []).map(c => [c.id, c]));
+                    const merged = INITIAL_CARDS.map(initCard => {
+                        const existing = savedMap.get(initCard.id);
+                        if (existing) {
+                            savedMap.delete(initCard.id);
+                            return { ...initCard, status: existing.status || 'new', rating: existing.rating || 0, custom: false };
+                        }
+                        return { ...initCard, status: 'new', rating: 0, custom: false };
+                    });
+
+                    // Append any user-created custom cards
+                    savedMap.forEach(customCard => {
+                        if (customCard.custom) {
+                            merged.push(customCard);
+                        }
+                    });
+
+                    appState.cards = merged;
+                } catch (e) {
+                    console.error('Erro ao carregar dados do localStorage:', e);
+                    resetToDefaultCards();
+                }
+            } else {
+                appState.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                resetToDefaultCards();
+            }
+            saveState();
+        }
+
+        function resetToDefaultCards() {
+            appState.cards = INITIAL_CARDS.map(c => ({
+                ...c,
+                status: 'new',
+                rating: 0,
+                custom: false
+            }));
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        }
+
+        // 5. THEME HANDLING
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            if (theme === 'dark') {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+            appState.theme = theme;
+            saveState();
+        }
+
+        function toggleTheme() {
+            const next = appState.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+        }
+
+        // 6. DASHBOARD RENDERING
+        function renderDashboard() {
+            const total = appState.cards.length;
+            const mastered = appState.cards.filter(c => c.status === 'mastered').length;
+            const due = total - mastered;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-due').textContent = due;
+            document.getElementById('stat-mastered').textContent = mastered;
+
+            const grid = document.getElementById('decks-grid');
+            grid.innerHTML = '';
+
+            const colorStyles = {
+                blue:    { bg: 'bg-blue-50 dark:bg-blue-950/60', text: 'text-blue-600 dark:text-blue-400', bar: 'bg-blue-600', border: 'hover:border-blue-400 dark:hover:border-blue-600' },
+                indigo:  { bg: 'bg-indigo-50 dark:bg-indigo-950/60', text: 'text-indigo-600 dark:text-indigo-400', bar: 'bg-indigo-600', border: 'hover:border-indigo-400 dark:hover:border-indigo-600' },
+                violet:  { bg: 'bg-violet-50 dark:bg-violet-950/60', text: 'text-violet-600 dark:text-violet-400', bar: 'bg-violet-600', border: 'hover:border-violet-400 dark:hover:border-violet-600' },
+                amber:   { bg: 'bg-amber-50 dark:bg-amber-950/60', text: 'text-amber-600 dark:text-amber-400', bar: 'bg-amber-500', border: 'hover:border-amber-400 dark:hover:border-amber-600' },
+                emerald: { bg: 'bg-emerald-50 dark:bg-emerald-950/60', text: 'text-emerald-600 dark:text-emerald-400', bar: 'bg-emerald-600', border: 'hover:border-emerald-400 dark:hover:border-emerald-600' },
+            };
+
+            DECKS.forEach(deck => {
+                const deckCards = appState.cards.filter(c => c.deckId === deck.id);
+                const dTotal = deckCards.length;
+                const dMastered = deckCards.filter(c => c.status === 'mastered').length;
+                const dNew = deckCards.filter(c => c.status === 'new').length;
+                const dLearning = deckCards.filter(c => c.status === 'learning').length;
+                const pct = dTotal > 0 ? Math.round((dMastered / dTotal) * 100) : 0;
+                const st = colorStyles[deck.color] || colorStyles.blue;
+
+                const cardEl = document.createElement('div');
+                cardEl.onclick = () => startStudy(deck.id);
+                cardEl.className = `group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 ${st.border} shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-5`;
+
+                cardEl.innerHTML = `
+                    <div class="space-y-3.5">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="w-11 h-11 rounded-xl ${st.bg} ${st.text} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    ${deck.icon}
+                                </svg>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                ${dTotal} ${dTotal === 1 ? 'card' : 'cards'}
+                            </span>
+                        </div>
+
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider ${st.text}">${deck.number}</span>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug mt-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                ${deck.title}
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2">
+                                ${deck.subtitle}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <!-- Mini counters -->
+                        <div class="flex items-center justify-between text-xs font-medium">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-blue-600 dark:text-blue-400 font-semibold">${dNew} novos</span>
+                                <span class="text-amber-600 dark:text-amber-400 font-semibold">${dLearning} revisando</span>
+                                <span class="text-emerald-600 dark:text-emerald-400 font-semibold">${dMastered} dominados</span>
+                            </div>
+                            <span class="font-bold text-slate-700 dark:text-slate-300">${pct}%</span>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full ${st.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(cardEl);
+            });
+        }
+
+        // 7. NAVIGATION & STUDY SESSION LOGIC
+        function goHome() {
+            document.getElementById('view-study').classList.add('hidden');
+            document.getElementById('view-dashboard').classList.remove('hidden');
+            document.getElementById('header-back-btn').classList.add('hidden');
+            document.getElementById('header-back-btn').classList.remove('flex');
+            renderDashboard();
+        }
+
+        function startStudy(deckId) {
+            session.activeDeckId = deckId;
+            session.filter = 'all';
+            session.currentIndex = 0;
+            session.isFlipped = false;
+
+            // Update Header & View
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-study').classList.remove('hidden');
+            document.getElementById('header-back-btn').classList.remove('hidden');
+            document.getElementById('header-back-btn').classList.add('flex');
+
+            if (deckId === 'all') {
+                document.getElementById('study-deck-badge').textContent = 'Modo Revisão Integrada';
+                document.getElementById('study-deck-title').textContent = 'Todos os Decks (CTN Completo)';
+            } else {
+                const deck = DECKS.find(d => d.id === deckId);
+                document.getElementById('study-deck-badge').textContent = deck.number;
+                document.getElementById('study-deck-title').textContent = deck.title;
+            }
+
+            updateFilterUI();
+            buildQueue();
+            renderCurrentCard();
+        }
+
+        function setStudyFilter(filterType) {
+            session.filter = filterType;
+            session.currentIndex = 0;
+            session.isFlipped = false;
+            updateFilterUI();
+            buildQueue();
+            renderCurrentCard();
+        }
+
+        function updateFilterUI() {
+            const filters = ['all', 'pending', 'hard'];
+            filters.forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === session.filter) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+                }
+            });
+        }
+
+        function buildQueue() {
+            let pool = session.activeDeckId === 'all'
+                ? [...appState.cards]
+                : appState.cards.filter(c => c.deckId === session.activeDeckId);
+
+            if (session.filter === 'pending') {
+                pool = pool.filter(c => c.status !== 'mastered');
+            } else if (session.filter === 'hard') {
+                pool = pool.filter(c => c.rating === 1 || c.rating === 2);
+            }
+
+            // Sort so 'new' and 'learning' appear before 'mastered'
+            const weight = { new: 1, learning: 2, mastered: 3 };
+            pool.sort((a, b) => (weight[a.status] || 1) - (weight[b.status] || 1));
+
+            session.queue = pool;
+        }
+
+        function renderCurrentCard() {
+            const wrapper = document.getElementById('flashcard-wrapper');
+            const controlsFront = document.getElementById('controls-front');
+            const controlsBack = document.getElementById('controls-back');
+            const emptyState = document.getElementById('study-empty-state');
+            const inner = document.getElementById('flashcard-inner');
+
+            // Reset flip state visually
+            session.isFlipped = false;
+            inner.classList.remove('rotate-y-180');
+            controlsBack.classList.add('hidden');
+
+            if (session.queue.length === 0 || session.currentIndex >= session.queue.length) {
+                wrapper.classList.add('hidden');
+                controlsFront.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+
+                document.getElementById('study-counter-text').textContent = '0 cards restantes';
+                document.getElementById('study-progress-bar').style.width = '100%';
+                document.getElementById('study-status-pill').textContent = 'Concluído';
+
+                if (session.filter === 'hard' && session.queue.length === 0) {
+                    document.getElementById('empty-state-title').textContent = 'Nenhum card difícil!';
+                    document.getElementById('empty-state-desc').textContent = 'Você não possui cards marcados como "Errei" ou "Difícil" nesta caixinha no momento.';
+                } else {
+                    document.getElementById('empty-state-title').textContent = 'Sessão Concluída!';
+                    document.getElementById('empty-state-desc').textContent = 'Você revisou todos os flashcards selecionados neste filtro. Excelente constância nos estudos do CTN!';
+                }
+                return;
+            }
+
+            // Show card
+            emptyState.classList.add('hidden');
+            wrapper.classList.remove('hidden');
+            controlsFront.classList.remove('hidden');
+
+            const card = session.queue[session.currentIndex];
+            const totalInQueue = session.queue.length;
+            const currentHuman = session.currentIndex + 1;
+            const pct = Math.round((currentHuman / totalInQueue) * 100);
+
+            document.getElementById('study-counter-text').textContent = `Card ${currentHuman} de ${totalInQueue}`;
+            document.getElementById('study-progress-bar').style.width = `${pct}%`;
+
+            // Status Pill
+            const statusPill = document.getElementById('study-status-pill');
+            if (card.status === 'mastered') {
+                statusPill.textContent = 'Dominado';
+                statusPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+            } else if (card.status === 'learning') {
+                statusPill.textContent = 'Revisando';
+                statusPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300';
+            } else {
+                statusPill.textContent = 'Novo';
+                statusPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300';
+            }
+
+            // Populate Front & Back
+            document.getElementById('card-front-topic').textContent = card.topic;
+            document.getElementById('card-back-topic').textContent = card.topic;
+            document.getElementById('card-front-question').textContent = card.question;
+            document.getElementById('card-back-answer').innerHTML = card.answer;
+
+            const customBadge = document.getElementById('card-custom-badge');
+            if (card.custom) {
+                customBadge.classList.remove('hidden');
+            } else {
+                customBadge.classList.add('hidden');
+            }
+        }
+
+        function flipCard() {
+            if (session.queue.length === 0 || session.currentIndex >= session.queue.length) return;
+            
+            const inner = document.getElementById('flashcard-inner');
+            const controlsFront = document.getElementById('controls-front');
+            const controlsBack = document.getElementById('controls-back');
+
+            session.isFlipped = !session.isFlipped;
+
+            if (session.isFlipped) {
+                inner.classList.add('rotate-y-180');
+                controlsFront.classList.add('hidden');
+                controlsBack.classList.remove('hidden');
+            } else {
+                inner.classList.remove('rotate-y-180');
+                controlsBack.classList.add('hidden');
+                controlsFront.classList.remove('hidden');
+            }
+        }
+
+        function rateCard(rating) {
+            if (!session.isFlipped) return;
+            const currentCard = session.queue[session.currentIndex];
+            if (!currentCard) return;
+
+            // Update card status in global state
+            const target = appState.cards.find(c => c.id === currentCard.id);
+            if (target) {
+                target.rating = rating;
+                if (rating === 1 || rating === 2) {
+                    target.status = 'learning';
+                } else if (rating === 3 || rating === 4) {
+                    target.status = 'mastered';
+                }
+            }
+            saveState();
+
+            // Anki-style behavior: If rated "Errei (1)", re-insert card at the end of current session queue so user practices it again!
+            if (rating === 1) {
+                session.queue.push(target);
+                showToast('Card reagendado para revisão ainda nesta sessão (1m)');
+            }
+
+            session.currentIndex++;
+            renderCurrentCard();
+        }
+
+        // 8. ADD CUSTOM CARD MODAL
+        function openAddModal() {
+            if (session.activeDeckId && session.activeDeckId !== 'all') {
+                document.getElementById('input-deck').value = session.activeDeckId;
+            }
+            document.getElementById('modal-add').classList.remove('hidden');
+            document.getElementById('input-topic').focus();
+        }
+
+        function closeAddModal() {
+            document.getElementById('modal-add').classList.add('hidden');
+            document.getElementById('form-add-card').reset();
+        }
+
+        function handleAddCard(e) {
+            e.preventDefault();
+            const deckId = document.getElementById('input-deck').value;
+            const topic = document.getElementById('input-topic').value.trim();
+            const question = document.getElementById('input-question').value.trim();
+            const rawAnswer = document.getElementById('input-answer').value.trim();
+
+            // Format line breaks cleanly
+            const formattedAnswer = rawAnswer
+                .split('\n')
+                .filter(line => line.trim() !== '')
+                .map(line => `<p>${escapeHtml(line)}</p>`)
+                .join('');
+
+            const newCard = {
+                id: 'custom_' + Date.now(),
+                deckId,
+                topic,
+                question,
+                answer: formattedAnswer,
+                status: 'new',
+                rating: 0,
+                custom: true
+            };
+
+            appState.cards.push(newCard);
+            saveState();
+            closeAddModal();
+            showToast('Novo Flashcard adicionado com sucesso!');
+
+            // Refresh current view
+            if (!document.getElementById('view-dashboard').classList.contains('hidden')) {
+                renderDashboard();
+            } else {
+                buildQueue();
+                renderCurrentCard();
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 9. RESET PROGRESS MODAL
+        function openResetModal() {
+            document.getElementById('modal-reset').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('modal-reset').classList.add('hidden');
+        }
+
+        function confirmResetProgress() {
+            appState.cards = appState.cards.map(c => ({
+                ...c,
+                status: 'new',
+                rating: 0
+            }));
+            saveState();
+            closeResetModal();
+            renderDashboard();
+            showToast('Progresso resetado! Todos os cards estão como Novos.');
+        }
+
+        // 10. KEYBOARD SHORTCUTS
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                // Ignore shortcuts when typing in inputs or modals are open
+                const isModalOpen = !document.getElementById('modal-add').classList.contains('hidden') ||
+                                    !document.getElementById('modal-reset').classList.contains('hidden');
+                if (isModalOpen) {
+                    if (e.key === 'Escape') {
+                        closeAddModal();
+                        closeResetModal();
+                    }
+                    return;
+                }
+
+                const isStudyActive = !document.getElementById('view-study').classList.contains('hidden');
+                if (!isStudyActive) return;
+
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flipCard();
+                } else if (session.isFlipped) {
+                    if (e.key === '1') rateCard(1);
+                    if (e.key === '2') rateCard(2);
+                    if (e.key === '3') rateCard(3);
+                    if (e.key === '4') rateCard(4);
+                }
+            });
+        }
+
+        // 11. TOAST HELPER
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Boot app
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
